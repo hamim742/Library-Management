@@ -1,16 +1,24 @@
 import { useForm  } from "react-hook-form"
 import useAxiosPublic from "../hooks/useAxiosPublic";
+import { Helmet } from "react-helmet";
 const Register = () => {
   const {register,handleSubmit}=useForm()
 const axiosPublic=useAxiosPublic()
   const onSubmit=async(data)=>{
-console.log(data)
+// const userData={
+//   ...data,
+//   role:'member'
+// }
+
 const res =await axiosPublic.post('/api/auth/register',data)
 console.log(res)
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center ">
+        <Helmet>
+        <title>Register</title>
+      </Helmet>
       <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
         <h2 className="text-2xl font-bold mb-6 text-center text-purple-700">Register for Library</h2>
 
@@ -24,7 +32,15 @@ console.log(res)
               {...register("name", { required: true })}
             />
           </div>
-
+  <div>
+            <label className="block text-gray-700">Photo Url</label>
+            <input
+              type="url"
+              className="w-full border border-gray-300 rounded px-4 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-purple-400"
+              placeholder="Enter your photo url"
+              {...register("photo", { required: true })}
+            />
+          </div>
           <div>
             <label className="block text-gray-700">Email</label>
             <input

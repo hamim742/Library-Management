@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import React from 'react'
 import BookCard from './BookCard'
+import { Helmet } from 'react-helmet'
 
 const Books = () => {
   const {data:books=[]}=useQuery({
@@ -14,10 +14,20 @@ const Books = () => {
     }
   })
   console.log(books)
+
+
   return (
-    <div>
+    <div className='mx-10 mt-5'>
+        <Helmet>
+        <title>Books</title>
+      </Helmet>
+      <div className='grid grid-cols-3 gap-5'>
       {
     books.map((book,idx)=><BookCard key={idx} book={book}/>)}
+    </div>
+    {/* Modal */}
+
+
     </div>
   )
 }

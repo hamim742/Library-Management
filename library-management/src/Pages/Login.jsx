@@ -1,7 +1,8 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import useAxiosPublic from '../hooks/useAxiosPublic';
-
+import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet';
 const Login = () => {
     const {register,handleSubmit}=useForm()
 const axiosPublic=useAxiosPublic()
@@ -9,9 +10,25 @@ const axiosPublic=useAxiosPublic()
 console.log(data)
 const res =await axiosPublic.post('/api/auth/login',data)
 console.log(res)
+if(res.data.token){
+  localStorage.setItem('token', res.data.token);
+  localStorage.setItem('email', res.data.email);
+
+  Swal.fire({
+  icon: "success",
+  title: "Your work has been saved",
+  showConfirmButton: false,
+  timer: 1500
+});
+  // navigate('/')
+   window.location.replace("/");
+}
   }
   return (
     <div className="min-h-screen flex items-center justify-center">
+        <Helmet>
+        <title>Login</title>
+      </Helmet>
       <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
         <h2 className="text-2xl font-bold mb-6 text-center text-indigo-700">Login to Library</h2>
 
