@@ -20,4 +20,24 @@ router.post('/transactions', async (req, res) => {
   }
 });
 
+router.get('/transactions', async (req, res) => {
+  const { book_id } = req.query;
+
+  try {
+    let query = 'SELECT * FROM transactions';
+    const params = [];
+
+    if (book_id) {
+      query += ' WHERE book_id = $1';
+      params.push(book_id);
+    }
+
+    const result = await pool.query(query, params);
+    res.status(200).json(result.rows);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ error: 'Failed to fetch transactions' });
+  }
+});
+
 module.exports = router;

@@ -1,19 +1,30 @@
 import { useForm  } from "react-hook-form"
 import useAxiosPublic from "../hooks/useAxiosPublic";
 import { Helmet } from "react-helmet";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 const Register = () => {
   const {register,handleSubmit}=useForm()
+  const navigate=useNavigate()
 const axiosPublic=useAxiosPublic()
   const onSubmit=async(data)=>{
 // const userData={
 //   ...data,
 //   role:'member'
 // }
-
-const res =await axiosPublic.post('/api/auth/register',data)
+try{
+  const res =await axiosPublic.post('/api/auth/register',data)
 console.log(res)
-  }
+if(res.data){
+  toast.success('✅ Registration successful! Please login.');
+  // Redirect to login page or perform any other action
+  navigate('/login');
+}}catch(error){
+  toast.error('❌ Registration failed. Please try again.');
+  console.error("Registration error:", error.message);
+}
 
+  }
   return (
     <div className="min-h-screen flex items-center justify-center ">
         <Helmet>
