@@ -12,4 +12,17 @@ router.get('/books', async (req, res) => {
   }
 });
 
+router.delete('/my-book-admin/:id', async (req, res) => {
+  const { id } = req.params;
+  const query = `DELETE FROM books WHERE book_id=$1 RETURNING *;`;
+  const result = await pool.query(query, [id]);
+
+  if (result.rowCount === 0) {
+    return res.status(404).json({ message: 'Transaction not found' });
+  }
+  res.json({
+    message: 'Book delete successfull',
+  });
+});
+
 module.exports = router;

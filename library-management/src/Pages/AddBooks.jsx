@@ -12,7 +12,7 @@ const AddBook = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = async (data) => {
+ const onSubmit = async (data) => {
     console.log(data);
     try {
       const res = await axiosPublic.post('/add-books', data);

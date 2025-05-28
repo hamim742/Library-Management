@@ -33,6 +33,11 @@ const BookCard = ({ book }) => {
     // Optional: Send POST request to backend API here
   };
   const handelBorrowed = async () => {
+    // const checkRole=
+    if (user?.role === 'admin') {
+      toast.error('Admin cannot borrowed any books');
+      return
+    }
     const res = await axiosPublic.get(`transactions?book_id=${book?.book_id}`);
     console.log(res.data.length);
     if (res.data.length === 0) {
@@ -41,6 +46,7 @@ const BookCard = ({ book }) => {
       toast.error('❌ This book is already borrowed!');
     }
   };
+
   return (
     <div>
       <div className='max-w-sm rounded-2xl overflow-hidden shadow-lg bg-white hover:shadow-xl transition-shadow duration-300'>

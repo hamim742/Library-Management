@@ -40,4 +40,31 @@ router.get('/transactions', async (req, res) => {
   }
 });
 
+router.put('/return/:id', async (req, res) => {
+  const { id } = req.params;
+  const { status ,return_date} = req.body;
+  try {
+    const query = `
+      UPDATE transactions
+      SET return_date = $1,
+          status = $2
+      WHERE transaction_id = $3
+      RETURNING *;
+    `;
+console.log(query)
+    const result = await pool.query(query, [return_date,status, id]);
+    if (result.rowCount === 0) {
+      return res.status(404).json({ message: 'Transaction not found' });
+    }
+
+    res.json({
+      message: 'Transaction updated successfully',
+      updatedTransaction: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Error updating transaction:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
