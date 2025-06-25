@@ -5,17 +5,18 @@ import useUser from '../hooks/useUser';
 import useAxiosPublic from '../hooks/useAxiosPublic';
 import toast from 'react-hot-toast';
 
-const BookCard = ({ book }) => {
+const BookCard = ({ book ,refetch}) => {
   const [showModal, setShowModal] = useState(false);
-
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm();
+
   const axiosPublic = useAxiosPublic();
   const [user] = useUser();
+
   const onSubmit = async (data) => {
     console.log('Submitted:', data);
     const borrowData = {
@@ -25,6 +26,7 @@ const BookCard = ({ book }) => {
     };
     const res = await axiosPublic.post('transactions', borrowData);
     if (res.data) {
+      refetch()
       toast.success('✅ Book borrowed successfully!');
       setShowModal(false);
       reset();
@@ -32,18 +34,26 @@ const BookCard = ({ book }) => {
 
     // Optional: Send POST request to backend API here
   };
+
+  //btn open
   const handelBorrowed = async () => {
     // const checkRole=
     if (user?.role === 'admin') {
       toast.error('Admin cannot borrowed any books');
-      return
+      return;
     }
-    const res = await axiosPublic.get(`transactions?book_id=${book?.book_id}`);
-    console.log(res.data.length);
-    if (res.data.length === 0) {
+    // setShowModal(true);
+    console.log(book?.transaction_id);
+    const res = await axiosPublic.get(
+      `transactions?book_id=${book?.book_id}&&email=${user?.email}`
+    );
+    console.log(res.data);
+    if (book?.available_copies === 0) {
+      toast.error("This book is out of stock!")
+    } else if (res.data.length === 0) {
       setShowModal(true);
     } else {
-      toast.error('❌ This book is already borrowed!');
+      toast.error('You have already borrowed this book!');
     }
   };
 

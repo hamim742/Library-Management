@@ -3,7 +3,7 @@ import BookCard from './BookCard'
 import { Helmet } from 'react-helmet'
 
 const Books = () => {
-  const {data:books=[]}=useQuery({
+  const {data:books=[],refetch}=useQuery({
     queryKey: ['books'],
     queryFn: async () => {
       const res = await fetch('http://localhost:5000/books')
@@ -23,7 +23,7 @@ const Books = () => {
       </Helmet>
       <div className='grid grid-cols-3 gap-5'>
       {
-    books.map((book,idx)=><BookCard key={idx} book={book}/>)}
+    books.map((book,idx)=><BookCard key={idx} book={book} refetch={refetch}/>)}
     </div>
     {/* Modal */}
 

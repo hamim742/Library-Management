@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 
 const MyBooks = () => {
   const axiosPublic = useAxiosPublic();
-  const { data: books = [] } = useQuery({
+  const { data: books = [] ,refetch} = useQuery({
     queryKey: ['books'],
     queryFn: async () => {
       const res = await fetch('http://localhost:5000/books');
@@ -18,16 +18,31 @@ const MyBooks = () => {
     },
   });
   console.log(books);
-  const handelDeleteBtn = async (id) => {
+  const handleDeleteBtn = async (id) => {
     console.log(id);
-   try{
-     const res = await axiosPublic.delete(`/my-book-admin/${id}`);
-    if(res.data){
-      toast.success("Book Delete Successful")
+    try {
+      const res = await axiosPublic.delete(`/my-book-admin/${id}`);
+      if (res.data) {
+        refetch()
+        toast.success('Book Delete Successful');
+      }
+    } catch (err) {
+      toast.error(err.message);
     }
-   }catch(err){
-    toast.error(err.message)
-   }
+  };
+  const handleUpdate = async (updateBook) => {
+    console.log(updateBook);
+    const res = await axiosPublic.put(
+      `/my-book/admin/update/${updateBook.book_id}`,
+      updateBook
+    );
+    console.log(res.data);
+    if(res.data){
+      toast.success('Book update successfully')
+      refetch()
+    }else{
+      toast.error("Book update failed")
+    }
   };
   return (
     <div className='mx-10 mt-5'>
@@ -36,7 +51,12 @@ const MyBooks = () => {
       </Helmet>
       <div className='grid grid-cols-3 gap-5'>
         {books.map((book, idx) => (
-          <MyBookCard key={idx} book={book} handelDeleteBtn={handelDeleteBtn} />
+          <MyBookCard
+            key={idx}
+            handleUpdate={handleUpdate}
+            book={book}
+            handleDeleteBtn={handleDeleteBtn}
+          />
         ))}
       </div>
     </div>

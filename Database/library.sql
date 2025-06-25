@@ -68,5 +68,6 @@ CREATE TABLE transactions (
   status VARCHAR(20) NOT NULL CHECK (status IN ('borrowed', 'returned', 'overdue')) DEFAULT 'borrowed'
 );
 
-SELECT * FROM transactions;
+SELECT * FROM books;
+UPDATE books SET available_copies=10 WHERE book_id=2;
 
