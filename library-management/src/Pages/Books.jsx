@@ -6,7 +6,7 @@ const Books = () => {
   const {data:books=[],refetch}=useQuery({
     queryKey: ['books'],
     queryFn: async () => {
-      const res = await fetch('http://localhost:5000/books')
+      const res = await fetch('https://library-management-server-production.up.railway.app/books')
       if (!res.ok) {
         throw new Error('Network response was not ok')
       }

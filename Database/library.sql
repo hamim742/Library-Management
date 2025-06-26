@@ -1,6 +1,7 @@
--- Active: 1747447723202@@127.0.0.1@5432@library
+-- Active: 1747447723202@@127.0.0.1@5432@railway
 
 --create table for books
+
 CREATE TABLE books (
     book_id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -51,6 +52,8 @@ CREATE TABLE users (
 );
 
 SELECT * from books;
+CREATE DATABASE railway;
+
 DELETE FROM users WHERE id=1;
 -- INSERT INTO users(name,photo,email,password,role) VALUES(
 --   'Hamim','https://i.ibb.co/CpD7C3xM/Whats-App-Image-2025-04-27-at-9-18-52-AM.jpg','mdhamim5088@gmail.com','Hamim@742','admin'

@@ -8,7 +8,7 @@ const Returned = () => {
   const { data: returnBooks = [] } = useQuery({
     queryKey: ['borrowed'],
     queryFn: async () => {
-      const res = await fetch('http://localhost:5000/borrowed');
+      const res = await fetch('https://library-management-server-production.up.railway.app/borrowed');
       if (!res.ok) {
         throw new Error('Network response was not ok');
       }
