@@ -37,13 +37,21 @@ const ReturnBookCard = ({book}) => {
               Status: {book.status}
             </p>
           </div>
+<<<<<<< HEAD
+          <div>
+=======
           {/* <div>
+>>>>>>> e1ac262 (fdsfgsdf)
             <button
               className='btn btn-success mx-auto mt-3'
             >
               Return Book
             </button>
+<<<<<<< HEAD
+          </div>
+=======
           </div> */}
+>>>>>>> e1ac262 (fdsfgsdf)
         </div>
       </div>
   );

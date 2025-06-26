@@ -13,10 +13,15 @@ const BookCard = ({ book ,refetch}) => {
     reset,
     formState: { errors },
   } = useForm();
+<<<<<<< HEAD
+  const axiosPublic = useAxiosPublic();
+  const [user] = useUser();
+=======
 
   const axiosPublic = useAxiosPublic();
   const [user] = useUser();
 
+>>>>>>> e1ac262 (fdsfgsdf)
   const onSubmit = async (data) => {
     console.log('Submitted:', data);
     const borrowData = {
@@ -26,7 +31,10 @@ const BookCard = ({ book ,refetch}) => {
     };
     const res = await axiosPublic.post('transactions', borrowData);
     if (res.data) {
+<<<<<<< HEAD
+=======
       refetch()
+>>>>>>> e1ac262 (fdsfgsdf)
       toast.success('✅ Book borrowed successfully!');
       setShowModal(false);
       reset();
@@ -34,6 +42,23 @@ const BookCard = ({ book ,refetch}) => {
 
     // Optional: Send POST request to backend API here
   };
+<<<<<<< HEAD
+  const handelBorrowed = async () => {
+    // const checkRole=
+    if (user?.role === 'admin') {
+      toast.error('Admin cannot borrowed any books');
+      return
+    }
+    const res = await axiosPublic.get(`transactions?book_id=${book?.book_id}`);
+    console.log(res.data.length);
+    if (res.data.length === 0) {
+      setShowModal(true);
+    } else {
+      toast.error('❌ This book is already borrowed!');
+    }
+  };
+
+=======
 
   //btn open
   const handelBorrowed = async () => {
@@ -57,6 +82,7 @@ const BookCard = ({ book ,refetch}) => {
     }
   };
 
+>>>>>>> e1ac262 (fdsfgsdf)
   return (
     <div>
       <div className='max-w-sm rounded-2xl overflow-hidden shadow-lg bg-white hover:shadow-xl transition-shadow duration-300'>

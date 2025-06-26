@@ -35,6 +35,14 @@ const Navbar = () => {
           <NavLink to='/members' className='hover:text-gray-300'>
             Members
           </NavLink>
+<<<<<<< HEAD
+          <NavLink to='/borrowed' className='hover:text-gray-300'>
+            Borrowed
+          </NavLink>
+          <NavLink to='/returned' className='hover:text-gray-300'>
+            Returned
+          </NavLink>
+=======
           {user?.role === 'member' && (
             <NavLink to='/borrowed' className='hover:text-gray-300'>
               Borrowed
@@ -45,6 +53,7 @@ const Navbar = () => {
               Returned
             </NavLink>
           )}
+>>>>>>> e1ac262 (fdsfgsdf)
 
           <div className='dropdown dropdown-end text-black'>
             <div
@@ -67,6 +76,14 @@ const Navbar = () => {
               tabIndex={0}
               className='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-32 p-2 shadow'
             >
+<<<<<<< HEAD
+              <li>
+                <a className='justify-between'>
+                  Profile
+                  <span className='badge'>New</span>
+                </a>
+              </li>
+=======
               {user?.role && (
                 <li>
                   <p className='bg-green-200 text-green-600 font-semibold rounded-full w-fit px-3'>
@@ -74,6 +91,7 @@ const Navbar = () => {
                   </p>
                 </li>
               )}
+>>>>>>> e1ac262 (fdsfgsdf)
               {user?.role === 'admin' && (
                 <li>
                   <NavLink to={'/add-books'}>Add Books</NavLink>

@@ -7,6 +7,17 @@ const BorrowedBookCard = ({ book }) => {
   const [showModal, setShowModal] = useState(false);
   const { register, handleSubmit, reset } = useForm();
   const axiosPublic = useAxiosPublic();
+<<<<<<< HEAD
+  const onSubmit = async (data, id) => {
+    console.log('Submitted:', data, id);
+    const res = await axiosPublic.put(`/return/${id}`, data);
+    if (res.data) {
+      toast.success('✅ Book returned successfully!');
+      setShowModal(false);
+      reset();
+    }
+
+=======
 
   const onSubmit = async (data, id, book_id, refetch) => {
     console.log('Submitted:', data, id, book_id);
@@ -22,6 +33,7 @@ const BorrowedBookCard = ({ book }) => {
       reset();
     }
 
+>>>>>>> e1ac262 (fdsfgsdf)
     // Optional: Send POST request to backend API here
   };
   const handelReturnBtn = (id) => {
@@ -64,7 +76,11 @@ const BorrowedBookCard = ({ book }) => {
           </div>
           <div>
             <button
+<<<<<<< HEAD
+              className='btn btn-error mx-auto mt-3'
+=======
               className='btn btn-error  mt-3 ml-28'
+>>>>>>> e1ac262 (fdsfgsdf)
               onClick={() => handelReturnBtn(book?.transaction_id)}
             >
               Return Book
@@ -79,7 +95,11 @@ const BorrowedBookCard = ({ book }) => {
 
             <form
               onSubmit={handleSubmit((data) =>
+<<<<<<< HEAD
+                onSubmit(data, book?.transaction_id)
+=======
                 onSubmit(data, book?.transaction_id, book?.book_id)
+>>>>>>> e1ac262 (fdsfgsdf)
               )}
               className='space-y-4'
             >
